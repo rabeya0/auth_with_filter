@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>A Fancy Table</h1>
+
+<table>
+    <h1>pending</h1>
+  <tr>
+    <th>project_name</th>
+    <th>description</th>
+    <th>status</th>
+    <th>deadline</th>
+  </tr>
+  
+  {% for i in pending %}
+    <tr>
+    <td>{{i.project_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.status}}</td>
+    <td>{{i.deadline}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<table>
+     <h1>ongoing</h1>
+  <tr>
+    <th>project_name</th>
+    <th>description</th>
+    <th>status</th>
+    <th>deadline</th>
+  </tr>
+  
+  {% for i in ongoing %}
+    <tr>
+    <td>{{i.project_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.status}}</td>
+    <td>{{i.deadline}}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<table>
+<h1>completed</h1>
+  <tr>
+    <th>project_name</th>
+    <th>description</th>
+    <th>status</th>
+    <th>deadline</th>
+  </tr>
+  
+  {% for i in completed %}
+    <tr>
+    <td>{{i.project_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.status}}</td>
+    <td>{{i.deadline}}</td>
+  </tr>
+  {% endfor %}
+</table>
+<h1>ALL STATUS</h1>
+<form action="" method="GET">
+  <label for="USER_TYPE">STATUS</label>
+  <select id="status" name="status">
+    <option value="pending" {% if selected_data == 'pending' %}selected{% endif %}>pending</option>
+    <option value="ongoing" {% if selected_data == 'ongoing' %}selected{% endif %}>ongoing</option>
+    <option value="completed" {% if selected_data == 'completed' %}selected{% endif %}>completed</option>
+  </select>
+  <button type="submit">filter</button>
+  <a href="{% url 'statuslist' %}">clear</a>
+</form>
+
+<table>
+
+  <tr>
+    <th>ID</th>
+    <th>project_name</th>
+    <th>description</th>
+    <th>status</th>
+    <th>deadline</th>
+  </tr>
+  
+  {% for i in selected_data %}
+    <tr>
+    <td>{{forloop.counter}}</td>
+    <td>{{i.project_name}}</td>
+    <td>{{i.description}}</td>
+    <td>{{i.status}}</td>
+    <td>{{i.deadline}}</td>
+  </tr>
+  {% endfor %}
+</body>
+</html>
